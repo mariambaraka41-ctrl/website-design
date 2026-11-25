@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حجز الملعب | Ella3eb</title>
+
+    <link rel="stylesheet" href="booking.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="home.html" class="logo">
+            <img src="logo.png" alt="Ella3eb">
+            <span>Ella3eb</span>
+        </a>
+
+        <a href="pitches.html" class="back-link">العودة للملاعب</a>
+
+    </header>
+
+    <main class="booking-container">
+
+        <div class="page-heading">
+            <h1>احجز ملعبك <span>⚽</span></h1>
+            <p>اختار اليوم والميعاد المناسب ليك واستعد للماتش!</p>
+        </div>
+
+        <div class="booking-layout">
+
+            <section class="booking-form">
+
+                <div class="pitch-info">
+                    <div>
+                        <span class="tag">ملعب مختار</span>
+                        <h2 id="pitchName">ملعب Ella3eb</h2>
+                        <p>📍 أسيوط - مصر</p>
+                    </div>
+                    <span class="football-icon">⚽</span>
+                </div>
+
+                <div class="form-section">
+
+                    <h3>1. اختار يوم الحجز</h3>
+
+                    <input type="date" id="bookingDate">
+
+                </div>
+
+                <div class="form-section">
+
+                    <h3>2. اختار ميعاد الماتش</h3>
+
+                    <div class="time-slots" id="timeSlots">
+
+                        <button type="button" class="time-slot">4:00 م</button>
+                        <button type="button" class="time-slot">5:00 م</button>
+                        <button type="button" class="time-slot">6:00 م</button>
+                        <button type="button" class="time-slot">7:00 م</button>
+                        <button type="button" class="time-slot">8:00 م</button>
+                        <button type="button" class="time-slot">9:00 م</button>
+
+                    </div>
+
+                    <p class="hint">اختار ميعاد واحد فقط.</p>
+
+                </div>
+
+            </section>
+
+            <aside class="summary-card">
+
+                <h3>ملخص الحجز</h3>
+
+                <div class="summary-row">
+                    <span>الملعب</span>
+                    <strong id="summaryPitch">ملعب Ella3eb</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>التاريخ</span>
+                    <strong id="summaryDate">لم يتم الاختيار</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>الميعاد</span>
+                    <strong id="summaryTime">لم يتم الاختيار</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>سعر الملعب</span>
+                    <strong id="pitchPrice">500 جنيه</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>رسوم الخدمة (5%)</span>
+                    <strong id="serviceFee">25 جنيه</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>الإجمالي</span>
+                    <strong id="totalPrice">525 جنيه</strong>
+                </div>
+
+                <button type="button" id="confirmBooking" class="confirm-btn">
+                    تأكيد الحجز
+                </button>
+
+                <p class="secure-note">
+                    💚 راجع تفاصيل حجزك قبل التأكيد
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="booking.js"></script>
+
+</body>
+</html>
