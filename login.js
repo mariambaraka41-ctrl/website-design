@@ -1,7 +1,6 @@
-
 const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const phone = document.getElementById("phone").value.trim();
@@ -11,36 +10,36 @@ loginForm.addEventListener("submit", function(event) {
         alert("من فضلك املأ جميع البيانات");
         return;
     }
-
     if (!/^01[0125][0-9]{8}$/.test(phone)) {
         alert("رقم الموبايل غير صحيح");
         return;
     }
-
     if (password.length < 8) {
         alert("كلمة المرور يجب أن تكون 8 أحرف على الأقل");
         return;
     }
 
-    // جلب الحسابات المسجلة
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+    try {
+        const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: phone, password: password })
+        });
+        const data = await res.json();
 
-    // البحث عن الحساب
-    const user = users.find(function(user) {
-        return user.phone === phone && user.password === password;
-    });
+        if (!res.ok) {
+            alert(data.error);
+            return;
+        }
 
-    if (!user) {
-        alert("رقم الموبايل أو كلمة المرور غير صحيحة، أو ليس لديك حساب");
-        return;
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("playerName", data.user.name);
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("accountType", data.user.accountType);
+
+        alert("أهلاً بيك يا " + data.user.name);
+        window.location.href = "home.html";
+    } catch (e) {
+        alert("مش قادر أوصل للسيرفر، اتأكد إنه شغال");
     }
-
-    // حفظ بيانات المستخدم الذي سجل الدخول
-    localStorage.setItem("playerName", user.name);
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("accountType", user.accountType);
-
-    alert("أهلاً بيك يا " + user.name);
-
-    window.location.href = "home.html";
 });
